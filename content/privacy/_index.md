@@ -1,6 +1,6 @@
 +++
 title = "Privacy Notice"
-lastmod = 2026-10-21
+lastmod = 2026-12-01
 +++
 
 
@@ -9,7 +9,7 @@ This privacy notice applies to this website and to all games published by Praena
 
 ## Who we are
 
-Praenaris is a videogame and software development company based in Donostia / San Sebastián, Basque Country, Spain. We are responsible for the personal information described in this notice, and you can reach us at any time at [contact@praenaris.com](mailto:contact@praenaris.com).
+Praenaris is a videogame and software development company. We are responsible for the personal information described in this notice, and you can reach us at any time at [contact@praenaris.com](mailto:contact@praenaris.com).
 
 
 ## What data we collect
@@ -34,7 +34,7 @@ The Steam versions of our games use Steam features such as achievements, which a
 
 Stores such as [Steam](https://store.steampowered.com/privacy_agreement/), [itch.io](https://itch.io/docs/legal/privacy-policy) and the [PlayStation Store](https://www.playstation.com/legal/privacy-policy/) handle downloads and payments under their own privacy policies. We do not receive your payment details.
 
-This website is hosted on [GitLab Pages](https://about.gitlab.com/privacy/), which may log your IP address when you visit it. It also loads its fonts from [Google Fonts](https://policies.google.com/privacy) and part of its styles from [Cloudflare](https://www.cloudflare.com/privacypolicy/), so your browser connects to their servers and shares your IP address with them.
+This website is hosted on [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), which may log your IP address when you visit it. It also loads its fonts from [Google Fonts](https://policies.google.com/privacy) and part of its styles from [Cloudflare](https://www.cloudflare.com/privacypolicy/), so your browser connects to their servers and shares your IP address with them.
 
 
 ## Your rights

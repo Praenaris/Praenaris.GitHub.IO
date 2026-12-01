@@ -633,11 +633,15 @@ body {
 				}
 
 
-		.pr-section-privacy {
+		.pr-section-legal,
+		.pr-section-privacy,
+		.pr-section-terms {
 			padding-top: calc(var(--nav-bar--height) + 48px);
 		}
 
-				.pr-section-privacy > h2 {
+				.pr-section-legal > h2,
+				.pr-section-privacy > h2,
+				.pr-section-terms > h2 {
 					font-family: var(--general--p--font-family--header);
 					font-size: var(--general--p--font-size--header);
 					font-weight: var(--general--p--font-weight--header);
