@@ -169,6 +169,8 @@
 		--big-iceberg-button--margin-top: 0px;
 		--big-iceberg-mockup--size-factor: 0.6;
 		--big-iceberg-mockup--top: 200px;
+		--big-iceberg-parallax--range: 32px;
+		--big-iceberg-parallax--smoothing: 0.8s;
 		--big-iceberg-section--height: 1280px;
 
 		--small-iceberg-heading--margin-bottom: 200px;

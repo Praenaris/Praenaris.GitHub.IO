@@ -43,7 +43,7 @@ No theme is used (`themes/` is empty). The site's own layouts do everything.
 
 - `hugo.toml`: site config. `DisableKinds = ["taxonomy"]`. `params.Authors` fills the author `<meta>` tags.
 - `layouts/_default/baseof.html`: the HTML skeleton. Each page layout fills `{{ define "body" }}` with its own `<body id="pr-page-…">`.
-- `layouts/index.html`: the home page (hero, works grid, workshop, copyright).
+- `layouts/index.html`: the home page (hero, works grid, workshop, copyright). The hero background is a `.pr-parallax` with one `.pr-parallax-layer-<name>` div per image, back to front. Each layer's image, blend mode and `--parallax-layer--depth` are in `praenaris.css`; `--big-iceberg-parallax--range` is the shift at depth 1.
 - `layouts/about/list.html`, `layouts/contact/list.html`: section pages. Their text is hardcoded in the layout, except the crew and the social links, which come from `data/`. The `_index.md` files only hold the title and menu weight.
 - `layouts/privacy/list.html`: renders the Markdown body of `content/privacy/_index.md`. The privacy notice is the only page whose text lives in Markdown. The "Last updated" line comes from the `lastmod` front-matter field, so bump it whenever the notice changes. Use `##` for its subheadings, which are styled like `p.pr-header`. Lists and tables have no styling yet. It's linked from the footer, not the nav.
 - `layouts/works/list.html`: empty for now. Works are shown on the home page and as overlays, not on their own pages.
@@ -59,7 +59,7 @@ No theme is used (`themes/` is empty). The site's own layouts do everything.
 - `layouts/partials/social-links.html`: builds a social list from one of those link lists. Takes a dict with `links`, `style` (`social` icons or `contact` labelled), `class` and `externalOnly`.
 - `data/stores.yaml`: store keys (`Steam`, `Itchio`, `GOG`…) mapped to a display name and an SVG icon in `static/img/stores/`.
 - `static/css/legacy/`: the stylesheets actually in use (`general.css`, `praenaris.css`, `praenaris-mobile.css`). `legacy.css` is not linked anywhere. `static/css/*.css` (`main`, `nav`, `body`, `footer`, `_default`) are empty placeholders for the planned CSS rework.
-- `static/js/`: plain scripts with no bundler. `main.js` runs the init on `window.onload`, `overlay_manager.js` shows and hides work overlays, `color_mode_switcher.js` swaps the favicon for dark mode, `whitespace_remover.js` removes whitespace-only text nodes. The `_LEGACY_*.js` files are not used.
+- `static/js/`: plain scripts with no bundler. `main.js` runs the init on `window.onload`, `overlay_manager.js` shows and hides work overlays, `color_mode_switcher.js` swaps the favicon for dark mode, `whitespace_remover.js` removes whitespace-only text nodes, `parallax_mover.js` sets `--parallax--offset` (-1 to 1) on every `.pr-parallax` and adds `active` to it. The offset comes from the mouse's horizontal position (fine pointers) or from the phone's left-right tilt relative to how it's held (touch screens; iOS asks for motion permission on the first tap). Reduced motion turns it off. The `_LEGACY_*.js` files are not used.
 - `static/img/`: backgrounds, favicons, `covers/` and `pictures/` per work, `stores/`, `socials/`, `masters/`. `_convert.cmd` converts every PNG in the folder to WebP (ImageMagick, quality 35). CSS references the `.webp` versions, and the PNG and PSD sources stay alongside.
 
 

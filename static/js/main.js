@@ -11,6 +11,7 @@
 		console.log("Initializing scripts...");
 		{
 			changeColorMode();
+			initializeParallax();
 			removeWhitespaces();
 			//await loadData();
 			//await cacheImages();

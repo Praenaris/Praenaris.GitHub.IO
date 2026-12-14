@@ -168,6 +168,8 @@
 	--big-iceberg-button--margin-top: 0px;
 	--big-iceberg-mockup--size-factor: 0.8;
 	--big-iceberg-mockup--top: 200px;
+	--big-iceberg-parallax--range: 32px;
+	--big-iceberg-parallax--smoothing: 0.8s;
 	--big-iceberg-section--height: 1400px;
 
 	--small-iceberg-heading--margin-bottom: 340px;
@@ -455,65 +457,91 @@ body {
 
 
 		.pr-section-big-iceberg {
-			background-image:
-				linear-gradient(var(--base--main-color--transparent) 75%, var(--base--main-color) 100%),
-				url("/img/logo-praenaris-partial-iceberg.webp"),
-				url("/img/background-home-icebergglow.webp"),
-				url("/img/background-home-watersurface.webp"),
-				url("/img/background-home-waterglow.webp"),
-				url("/img/background-home-icebergs.webp"),
-				url("/img/background-home-cloudsandmountains.webp"),
-				url("/img/background-home-auroraborealis.webp"),
-				url("/img/background-home-base.webp"),
-				none;
-			background-blend-mode:
-				normal, /* gradient */
-				multiply, /* logo */
-				color-dodge, /* icebergglow */
-				normal, /* watersurface */
-				overlay, /* waterglow */
-				normal, /* icebergs */
-				normal, /* cloudsandmountains */
-				normal, /* auroraborealis */
-				normal, /* base */
-				normal;
-			background-position-y:
-				bottom, /* gradient */
-				calc((var(--big-iceberg-mockup--top) + 120px) * var(--big-iceberg-mockup--size-factor)), /* logo */
-				0px, /* icebergglow */
-				0px, /* watersurface */
-				0px, /* waterglow */
-				0px, /* icebergs */
-				0px, /* cloudsandmountains */
-				0px, /* auroraborealis */
-				0px, /* base */
-				0;
-			background-repeat:
-				repeat-x, /* gradient */
-				no-repeat, /* logo */
-				no-repeat, /* icebergglow */
-				repeat-x, /* watersurface */
-				repeat-x, /* waterglow */
-				no-repeat, /* icebergs */
-				repeat-x, /* cloudsandmountains */
-				no-repeat, /* auroraborealis */
-				repeat-x, /* base */
-				no-repeat;
-			background-size:
-				auto, /* gradient */
-				calc(343px * var(--big-iceberg-mockup--size-factor)), /* logo */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* icebergglow */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* watersurface */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* waterglow */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* icebergs */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* cloudsandmountains */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* auroraborealis */
-				calc(2560px * var(--big-iceberg-mockup--size-factor)), /* base */
-				0;
-
 			height: var(--big-iceberg-section--height);
+			isolation: isolate;
+			overflow: hidden;
 			padding-top: calc((var(--big-iceberg-mockup--top) + 540px) * var(--big-iceberg-mockup--size-factor));
 		}
+
+				.pr-section-big-iceberg > .pr-parallax {
+					background-image: url("/img/background-home-base.webp");
+					background-position: center 0px;
+					background-repeat: repeat-x;
+					background-size: calc(2560px * var(--big-iceberg-mockup--size-factor));
+					inset: 0;
+					pointer-events: none;
+					position: absolute;
+					z-index: -1;
+				}
+
+						.pr-section-big-iceberg > .pr-parallax::after {
+							background-image: linear-gradient(var(--base--main-color--transparent) 75%, var(--base--main-color) 100%);
+							content: "";
+							inset: 0;
+							position: absolute;
+						}
+
+						.pr-section-big-iceberg .pr-parallax-layer {
+							--parallax-layer--depth: 0;
+							background-position: center 0px;
+							background-repeat: no-repeat;
+							background-size: calc(2560px * var(--big-iceberg-mockup--size-factor));
+							bottom: 0;
+							left: calc(-1 * var(--big-iceberg-parallax--range));
+							position: absolute;
+							right: calc(-1 * var(--big-iceberg-parallax--range));
+							top: 0;
+							transform: translateX(calc(-1 * var(--parallax--offset, 0) * var(--parallax-layer--depth) * var(--big-iceberg-parallax--range)));
+							transition: transform var(--big-iceberg-parallax--smoothing) ease-out;
+						}
+
+								.pr-section-big-iceberg .pr-parallax-layer-auroraborealis {
+									--parallax-layer--depth: 0.1;
+									background-image: url("/img/background-home-auroraborealis.webp");
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-cloudsandmountains {
+									--parallax-layer--depth: 0.25;
+									background-image: url("/img/background-home-cloudsandmountains.webp");
+									background-repeat: repeat-x;
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-icebergs {
+									--parallax-layer--depth: 0.4;
+									background-image: url("/img/background-home-icebergs.webp");
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-waterglow {
+									--parallax-layer--depth: 1;
+									background-image: url("/img/background-home-waterglow.webp");
+									background-repeat: repeat-x;
+									mix-blend-mode: overlay;
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-watersurface {
+									--parallax-layer--depth: 1;
+									background-image: url("/img/background-home-watersurface.webp");
+									background-repeat: repeat-x;
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-icebergglow {
+									--parallax-layer--depth: 0.4;
+									background-image: url("/img/background-home-icebergglow.webp");
+									mix-blend-mode: color-dodge;
+								}
+
+								.pr-section-big-iceberg .pr-parallax-layer-logo {
+									--parallax-layer--depth: 0.5;
+									background-image: url("/img/logo-praenaris-partial-iceberg.webp");
+									background-position: center calc((var(--big-iceberg-mockup--top) + 120px) * var(--big-iceberg-mockup--size-factor));
+									background-size: calc(343px * var(--big-iceberg-mockup--size-factor));
+									mix-blend-mode: multiply;
+								}
+
+								/* Own GPU layers only once the mouse or the tilt has moved it so static visitors dont pay for them */
+								.pr-section-big-iceberg > .pr-parallax.active .pr-parallax-layer {
+									will-change: transform;
+								}
 
 				.pr-section-big-iceberg .pr-social-list {
 					bottom: var(--social-list--bottom);
