@@ -491,8 +491,7 @@ body {
 							position: absolute;
 							right: calc(-1 * var(--big-iceberg-parallax--range));
 							top: 0;
-							transform: translateX(calc(-1 * var(--parallax--offset, 0) * var(--parallax-layer--depth) * var(--big-iceberg-parallax--range)));
-							transition: transform var(--big-iceberg-parallax--smoothing) ease-out;
+							transform: translateX(calc(-1 * var(--parallax--offset, 0) * var(--parallax-layer--depth) * var(--big-iceberg-parallax--range)));	/* Smoothed by parallax_mover.js over --big-iceberg-parallax--smoothing */
 						}
 
 								.pr-section-big-iceberg .pr-parallax-layer-auroraborealis {
