@@ -31,8 +31,9 @@
 		<h3>Part of the ship, part of the crew.</h3>
 		<ul class="pr-staff-list">
 			{{ range where site.Data.crew "active" true }}
+			{{ $portrait := printf "/img/portrait-%s.png" .id }}
 			<li class="pr-staff-item pr-staff-item-{{ .id }}">
-				<div class="pr-staff-item-portrait">
+				<div class="pr-staff-item-portrait" style="background-image: url('{{ $portrait }}');">
 					<div class="pr-staff-compass-part"></div>
 				</div>
 				<div class="pr-staff-item-description">

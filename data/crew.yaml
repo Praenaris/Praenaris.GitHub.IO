@@ -1,5 +1,5 @@
 # Crew members shown on the About page, in display order.
-# id: suffix of pr-staff-item-<id>; the portrait comes from that class in the CSS.
+# id: suffix of pr-staff-item-<id>; the portrait is static/img/portrait-<id>.webp, or .png if there is no WebP.
 # active: true while they are part of the studio. Former members stay here with false and are hidden.
 # nickname: shown under the name, or "".
 # smallQuote: true for long quotes, which use a smaller font.
@@ -55,6 +55,21 @@
       link: "https://mastodon.online/@davidtabernerom"
     - network: "linkedin"
       link: "https://www.linkedin.com/in/davidtabernerom/"
+
+- id: "darian"
+  active: true
+  name: "Darian Badia Noguero"
+  nickname: "Daro"
+  tags: [ "Programmer", "Quality Assurance" ]
+  smallQuote: true
+  quote: "Hi there! I'm Darian, a programmer, QA and videogame enjoyer who loves the challenges of developing fun and innovative mechanics, improving my coding skills every day. I have been making small games for quite a while and now I’m embarking on a new adventure, developing more ambitious, and higher-quality games."
+  socials:
+    - network: "itchio"
+      link: "https://daro-dev.itch.io/"
+    - network: "github"
+      link: "https://github.com/Badia-Dev"
+    - network: "linkedin"
+      link: "https://www.linkedin.com/in/darian-badia/"
 
 - id: "miguel"
   active: false
