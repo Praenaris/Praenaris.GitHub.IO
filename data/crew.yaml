@@ -51,6 +51,8 @@
       link: "https://gitlab.com/davidtabernerom"
     - network: "twitterx"
       link: "https://twitter.com/davidtabernerom"
+    - network: "bluesky"
+      link: "https://bsky.app/profile/davidtabernerom.bsky.social"
     - network: "mastodon"
       link: "https://mastodon.online/@davidtabernerom"
     - network: "linkedin"
@@ -68,6 +70,8 @@
       link: "https://daro-dev.itch.io/"
     - network: "github"
       link: "https://github.com/Badia-Dev"
+    - network: "bluesky"
+      link: "https://bsky.app/profile/helnyr.bsky.social"
     - network: "linkedin"
       link: "https://www.linkedin.com/in/darian-badia/"
 
