@@ -269,7 +269,8 @@ body {
 			background-color: var(--about--main-color);
 		}
 
-		#pr-page-contact {
+		#pr-page-contact,
+		#pr-page-notfound {
 			background-color: var(--contact--main-color);
 			background-image: url("/img/background-contact.webp");
 			background-position: center top;
@@ -637,11 +638,19 @@ body {
 		}
 
 
-		.pr-section-contact {
+		.pr-section-contact,
+		.pr-section-notfound {
 			background-image: linear-gradient(to top, var(--base--main-color--translucent), var(--base--main-color--transparent) 25%);
 			height: var(--contact-section--height);
 			padding-top: var(--contact-section--padding-top);
 		}
+
+				.pr-section.pr-section-notfound > p {	/* Beats the later .pr-section > p rule */
+					margin: 0 auto 48px;
+					max-width: 640px;
+					padding: 0 24px;
+					text-align: center;
+				}
 
 
 		.pr-section-copyright {
