@@ -1,0 +1,37 @@
+{{- /*
+	Returns the URL of an image from assets/, converted to WebP by Hugo at build time.
+	Takes either a path ("img/…", a leading "/" is ignored) or a dict with:
+		src		The path, or an image resource.
+		action	"resize", "fill" or "crop". Omit it to only convert the format.
+		width, height	Target size in pixels. Resize can take just one of them. The result is never upscaled.
+		anchor	For fill and crop: "Center" (default), "Top", "TopLeft"…
+		quality	WebP quality, 35 by default (what the backgrounds always used).
+*/ -}}
+{{- $options := . -}}
+{{- if not (reflect.IsMap $options) }}{{ $options = dict "src" . }}{{ end -}}
+
+{{- $image := $options.src -}}
+{{- if eq (printf "%T" $image) "string" }}{{ $image = resources.Get (strings.TrimPrefix "/" $image) }}{{ end -}}
+{{- if not $image }}{{ errorf "image-url: %q is not in assets/" $options.src }}{{ end -}}
+
+{{- $action := $options.action | default "" -}}
+{{- $width := $options.width | default 0 -}}
+{{- $height := $options.height | default 0 -}}
+{{- $anchor := $options.anchor | default "Center" -}}
+{{- $quality := $options.quality | default 35 -}}
+
+{{- $spec := "" -}}
+{{- if eq $action "resize" -}}
+	{{- if $width }}{{ $width = int (math.Min $width $image.Width) }}{{ end -}}
+	{{- if $height }}{{ $height = int (math.Min $height $image.Height) }}{{ end -}}
+	{{- $spec = printf "resize %sx%s" (cond (gt $width 0) (string $width) "") (cond (gt $height 0) (string $height) "") -}}
+{{- else if eq $action "fill" -}}
+	{{- $scale := math.Min 1 (div (float $image.Width) $width) (div (float $image.Height) $height) -}}
+	{{- $spec = printf "fill %dx%d %s" (int (mul $width $scale)) (int (mul $height $scale)) $anchor -}}
+{{- else if eq $action "crop" -}}
+	{{- $spec = printf "crop %dx%d %s" (int (math.Min $width $image.Width)) (int (math.Min $height $image.Height)) $anchor -}}
+{{- else if $action -}}
+	{{- errorf "image-url: unknown action %q for %q" $action $options.src -}}
+{{- end -}}
+
+{{- return (($image.Process (printf "%s webp q%d" $spec (int $quality))).RelPermalink) -}}

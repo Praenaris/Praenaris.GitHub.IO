@@ -16,3 +16,11 @@ Authors = [
 	"Raúl Blasco (Concept Art)"
 ]
 
+
+
+
+[caches.images]
+dir = ":cacheDir/images"	# Keeps processed images in the cache dir, which CI restores between builds
+
+[imaging]
+resampleFilter = "Lanczos"	# Sharper than the default box filter when shrinking the large originals

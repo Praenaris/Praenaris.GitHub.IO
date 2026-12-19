@@ -12,6 +12,7 @@
 		{
 			changeColorMode();
 			initializeParallax();
+			preloadImages();
 			removeWhitespaces();
 			//await loadData();
 			//await cacheImages();

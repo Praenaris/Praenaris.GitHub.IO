@@ -1,0 +1,2 @@
+{{- /* The URL of a work's cover, filled to twice its 400×600 card. Takes the work page. */ -}}
+{{- return (partial "image-url.html" (dict "src" .Params.CoverLink "action" "fill" "width" 800 "height" 1200 "quality" 75)) -}}

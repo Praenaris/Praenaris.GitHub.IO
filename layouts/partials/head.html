@@ -18,11 +18,12 @@
 
 	<link rel="icon" type="image/png" href="/img/favicon-fallback.png">
 
-	{{/* The legacy stylesheets and scripts are bundled in order, minified on production builds, and fingerprinted so browsers never keep a stale copy. */}}
+	{{/* The legacy stylesheets and scripts are bundled in order, minified on production builds, and fingerprinted so browsers never keep a stale copy.
+	   The stylesheets run as templates first, so their images come from partials/image-url.html. */}}
 	{{ $styles := slice "css/legacy/general.css" "css/legacy/praenaris.css" "css/legacy/praenaris-mobile.css" }}
-	{{ $scripts := slice "js/color_mode_switcher.js" "js/overlay_manager.js" "js/parallax_mover.js" "js/whitespace_remover.js" "js/main.js" }}
+	{{ $scripts := slice "js/color_mode_switcher.js" "js/overlay_manager.js" "js/parallax_mover.js" "js/whitespace_remover.js" "js/image_preloader.js" "js/main.js" }}
 	{{ $css := slice }}
-	{{ range $styles }}{{ $css = $css | append (resources.Get .) }}{{ end }}
+	{{ range $styles }}{{ $css = $css | append (resources.Get . | resources.ExecuteAsTemplate . $) }}{{ end }}
 	{{ $css = $css | resources.Concat "css/praenaris.css" }}
 	{{ $js := slice }}
 	{{ range $scripts }}{{ $js = $js | append (resources.Get .) }}{{ end }}
@@ -35,5 +36,6 @@
 	{{ $js = $js | fingerprint }}
 	<link rel="stylesheet" type="text/css" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 	<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+	<script type="application/json" id="pr-preload-images">{{ partialCached "images/preload-list.html" site | jsonify | safeJS }}</script>
 
 </head>

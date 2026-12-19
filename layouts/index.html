@@ -31,7 +31,7 @@
 		<ul class="pr-project-list">
 			{{ range (sort (where .Site.RegularPages "Section" "works") "Date" "asc") }}
 			<li>
-				<a class="pr-project-item" style="background-image: url('{{ .Params.CoverLink }}');" onclick="showOverlayContainerById('pr-overlay-{{ .File.BaseFileName }}', true, event)">
+				<a class="pr-project-item" style="background-image: url('{{ partial "images/cover-url.html" . }}');" onclick="showOverlayContainerById('pr-overlay-{{ .File.BaseFileName }}', true, event)">
 					<!--<span>{{ .Title }}</span>-->
 				</a>
 			</li>

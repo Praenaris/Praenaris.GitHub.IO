@@ -1,7 +1,7 @@
 <aside id="pr-overlay" class="hidden" onclick="hideOverlay(true, event)">
 
 	{{ range (where .Site.RegularPages "Section" "works") }}
-	<div id="pr-overlay-{{ .File.BaseFileName }}" class="pr-overlay-container hidden" style="background-image: url('{{ .Params.PictureLink }}');">
+	<div id="pr-overlay-{{ .File.BaseFileName }}" class="pr-overlay-container hidden" style="background-image: url('{{ partial "images/picture-url.html" . }}');">
 		<div class="pr-overlay-gradient"></div>
 
 		<div class="pr-overlay-content">

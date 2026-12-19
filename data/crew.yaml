@@ -1,5 +1,5 @@
 # Crew members shown on the About page, in display order.
-# id: suffix of pr-staff-item-<id>; the portrait is static/img/portrait-<id>.webp, or .png if there is no WebP.
+# id: suffix of pr-staff-item-<id>; the portrait is assets/img/portrait-<id>.png, resized by Hugo.
 # active: true while they are part of the studio. Former members stay here with false and are hidden.
 # nickname: shown under the name, or "".
 # smallQuote: true for long quotes, which use a smaller font.

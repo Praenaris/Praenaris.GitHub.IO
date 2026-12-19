@@ -1,0 +1,2 @@
+{{- /* The URL of a work's overlay picture, 2560px wide. Takes the work page. */ -}}
+{{- return (partial "image-url.html" (dict "src" .Params.PictureLink "action" "resize" "width" 2560 "quality" 75)) -}}

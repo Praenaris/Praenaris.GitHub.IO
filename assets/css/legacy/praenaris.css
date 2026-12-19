@@ -272,7 +272,7 @@ body {
 		#pr-page-contact,
 		#pr-page-notfound {
 			background-color: var(--contact--main-color);
-			background-image: url("/img/background-contact.webp");
+			background-image: url("{{ partial "image-url.html" "img/background-contact.png" }}");
 			background-position: center top;
 			background-repeat: no-repeat;
 		}
@@ -398,7 +398,7 @@ body {
 
 
 .pr-nav-compass {
-	background-image: url("/img/decoration-compass-back.webp");
+	background-image: url("{{ partial "image-url.html" "img/decoration-compass-back.png" }}");
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: contain;
@@ -430,7 +430,7 @@ body {
 					animation-direction: normal;
 					animation-name: CompassRotation_Middle;
 					animation-timing-function: linear;
-					background-image: url("/img/decoration-compass-middle.webp");
+					background-image: url("{{ partial "image-url.html" "img/decoration-compass-middle.png" }}");
 					height: var(--nav-compass--middle-part--size);
 					width: var(--nav-compass--middle-part--size);
 				}
@@ -439,7 +439,7 @@ body {
 					animation-direction: alternate;
 					animation-name: CompassRotation_Front;
 					animation-timing-function: ease-in-out;
-					background-image: url("/img/decoration-compass-front.webp");
+					background-image: url("{{ partial "image-url.html" "img/decoration-compass-front.png" }}");
 					height: var(--nav-compass--front-part--size);
 					width: var(--nav-compass--front-part--size);
 				}
@@ -464,8 +464,10 @@ body {
 			padding-top: calc((var(--big-iceberg-mockup--top) + 540px) * var(--big-iceberg-mockup--size-factor));
 		}
 
+				/* The layer images are cropped to their top 2200px at build time, the most the hero shows (section height / size factor,
+				   2134px on mobile). Raise the crop if the section gets taller or the size factor smaller. */
 				.pr-section-big-iceberg > .pr-parallax {
-					background-image: url("/img/background-home-base.webp");
+					background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-base.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 					background-position: center 0px;
 					background-repeat: repeat-x;
 					background-size: calc(2560px * var(--big-iceberg-mockup--size-factor));
@@ -497,42 +499,42 @@ body {
 
 								.pr-section-big-iceberg .pr-parallax-layer-auroraborealis {
 									--parallax-layer--depth: 0.1;
-									background-image: url("/img/background-home-auroraborealis.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-auroraborealis.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-cloudsandmountains {
 									--parallax-layer--depth: 0.25;
-									background-image: url("/img/background-home-cloudsandmountains.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-cloudsandmountains.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 									background-repeat: repeat-x;
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-icebergs {
 									--parallax-layer--depth: 0.4;
-									background-image: url("/img/background-home-icebergs.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-icebergs.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-waterglow {
 									--parallax-layer--depth: 1;
-									background-image: url("/img/background-home-waterglow.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-waterglow.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 									background-repeat: repeat-x;
 									mix-blend-mode: overlay;
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-watersurface {
 									--parallax-layer--depth: 1;
-									background-image: url("/img/background-home-watersurface.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-watersurface.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 									background-repeat: repeat-x;
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-icebergglow {
 									--parallax-layer--depth: 0.4;
-									background-image: url("/img/background-home-icebergglow.webp");
+									background-image: url("{{ partial "image-url.html" (dict "src" "img/background-home-icebergglow.png" "action" "crop" "width" 2560 "height" 2200 "anchor" "Top") }}");
 									mix-blend-mode: color-dodge;
 								}
 
 								.pr-section-big-iceberg .pr-parallax-layer-logo {
 									--parallax-layer--depth: 0.5;
-									background-image: url("/img/logo-praenaris-partial-iceberg.webp");
+									background-image: url("{{ partial "image-url.html" "img/logo-praenaris-partial-iceberg.png" }}");
 									background-position: center calc((var(--big-iceberg-mockup--top) + 120px) * var(--big-iceberg-mockup--size-factor));
 									background-size: calc(343px * var(--big-iceberg-mockup--size-factor));
 									mix-blend-mode: multiply;
@@ -554,12 +556,12 @@ body {
 		.pr-section-small-iceberg {
 			background-image:
 				linear-gradient(var(--base--main-color--transparent) 75%, var(--base--main-color) 100%),
-				url("/img/background-about-icebergs.webp"),
-				url("/img/background-about-watericesmall.webp"),
-				url("/img/background-about-watericebig.webp"),
-				url("/img/background-about-watersurface.webp"),
-				url("/img/background-about-icebergshadows.webp"),
-				url("/img/background-about-base.webp"),
+				url("{{ partial "image-url.html" "img/background-about-icebergs.png" }}"),
+				url("{{ partial "image-url.html" "img/background-about-watericesmall.png" }}"),
+				url("{{ partial "image-url.html" "img/background-about-watericebig.png" }}"),
+				url("{{ partial "image-url.html" "img/background-about-watersurface.png" }}"),
+				url("{{ partial "image-url.html" "img/background-about-icebergshadows.png" }}"),
+				url("{{ partial "image-url.html" "img/background-about-base.png" }}"),
 				none;
 			background-position-x:
 				center, /* gradient */
@@ -1038,7 +1040,7 @@ body {
 					height: var(--staff-list-item-portrait-compass--size);
 					left: 0;
 					margin: auto;
-					mask-image: url("/img/decoration-compass-middle.webp");
+					mask-image: url("{{ partial "image-url.html" "img/decoration-compass-middle.png" }}");
 					mask-position: center bottom;
 					mask-repeat: no-repeat;
 					mask-size: contain;
@@ -1069,7 +1071,7 @@ body {
 		}
 
 		.pr-button::after {
-			-webkit-mask-image: url("/img/decoration-diamond-line.webp");
+			-webkit-mask-image: url("{{ partial "image-url.html" "img/decoration-diamond-line.png" }}");
 			-webkit-mask-position: center bottom;
 			-webkit-mask-repeat: no-repeat;
 			-webkit-mask-size: contain;
@@ -1077,7 +1079,7 @@ body {
 			content: "";
 			display: block;
 			height: var(--general--button--vertical-padding);
-			mask-image: url("/img/decoration-diamond-line.webp");
+			mask-image: url("{{ partial "image-url.html" "img/decoration-diamond-line.png" }}");
 			mask-position: center bottom;
 			mask-repeat: no-repeat;
 			mask-size: contain;
@@ -1116,14 +1118,14 @@ body {
 		}
 
 		.pr-control-item.pr-control-item-close {
-			background-image: url("/img/control-close.webp");
+			background-image: url("{{ partial "image-url.html" "img/control-close.png" }}");
 		}
 
 
 
 
 #pr-loading {
-	/*background-image: url("/img/logo-praenaris-partial-loading.webp");*/
+	/*background-image: url("{{ partial "image-url.html" "img/logo-praenaris-partial-loading.png" }}");*/
 	backdrop-filter: blur(40px);
 	background-color: var(--base--main-color);
 	background-position: center;
@@ -1265,7 +1267,7 @@ body {
 
 
 		.pr-section#pr-section-small-iceberg > .pr-section-background-module {
-			background-image: url("/img/background-about-icebergmodule.webp");
+			background-image: url("{{ partial "image-url.html" "img/background-about-icebergmodule.png" }}");
 			height: 641px;
 			width: calc(var(--nav-bar--padding--side) - 592px);
 		}

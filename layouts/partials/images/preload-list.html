@@ -1,0 +1,9 @@
+{{- /* The images set in templates rather than the CSS (work covers and pictures, crew portraits), for image_preloader.js. The CSS images come from the stylesheet itself. */ -}}
+{{- $urls := slice -}}
+{{- range where site.RegularPages "Section" "works" -}}
+	{{- $urls = $urls | append (partial "images/cover-url.html" .) (partial "images/picture-url.html" .) -}}
+{{- end -}}
+{{- range where site.Data.crew "active" true -}}
+	{{- $urls = $urls | append (partial "images/portrait-url.html" .) -}}
+{{- end -}}
+{{- return $urls -}}

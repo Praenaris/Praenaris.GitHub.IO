@@ -1,0 +1,2 @@
+{{- /* The URL of a crew member's portrait, 336px tall (three times its 112px display). Takes the crew.yaml entry. */ -}}
+{{- return (partial "image-url.html" (dict "src" (printf "img/portrait-%s.png" .id) "action" "resize" "height" 336 "quality" 80)) -}}
