@@ -7,6 +7,13 @@
 			"runtimeArgs": ["serve", "--port", "1314"],
 			"port": 1314,
 			"autoPort": false
+		},
+		{
+			"name": "hugo-production",
+			"runtimeExecutable": "hugo",
+			"runtimeArgs": ["serve", "--port", "1315", "--environment", "production", "--minify", "--disableLiveReload"],
+			"port": 1315,
+			"autoPort": false
 		}
 	]
 }
