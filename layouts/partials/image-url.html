@@ -5,7 +5,7 @@
 		action	"resize", "fill" or "crop". Omit it to only convert the format.
 		width, height	Target size in pixels. Resize can take just one of them. The result is never upscaled.
 		anchor	For fill and crop: "Center" (default), "Top", "TopLeft"…
-		quality	WebP quality, 35 by default (what the backgrounds always used).
+		quality	WebP quality, 100 by default.
 */ -}}
 {{- $options := . -}}
 {{- if not (reflect.IsMap $options) }}{{ $options = dict "src" . }}{{ end -}}
@@ -18,7 +18,7 @@
 {{- $width := $options.width | default 0 -}}
 {{- $height := $options.height | default 0 -}}
 {{- $anchor := $options.anchor | default "Center" -}}
-{{- $quality := $options.quality | default 35 -}}
+{{- $quality := $options.quality | default 100 -}}
 
 {{- $spec := "" -}}
 {{- if eq $action "resize" -}}

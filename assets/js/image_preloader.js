@@ -3,7 +3,7 @@
 
 
 const imagePreloaderListId = "pr-preload-images";
-const imagePreloaderMaxDelay = 2000;	// Milliseconds to wait at most for the browser to be idle before starting
+const imagePreloaderMaxDelay = 2000;
 
 let imagePreloaderQueue = [];
 
@@ -48,7 +48,7 @@ function preloadNextImage()
 	const url = imagePreloaderQueue.shift();
 	if (url == undefined) return;
 
-	const image = new Image();	// One at a time and at low priority, so it never competes with what the visitor is loading
+	const image = new Image();
 	image.fetchPriority = "low";
 	image.onload = image.onerror = preloadNextImage;
 	image.src = url;
@@ -79,7 +79,7 @@ function getStyleSheetImageUrls()
 	for (let styleSheet of document.styleSheets) {
 		let rules = null;
 		try {
-			rules = styleSheet.cssRules;	// Throws for other origins' stylesheets, such as the fonts
+			rules = styleSheet.cssRules;	// Throws for other origins' stylesheets
 		}
 		catch (error) {
 			continue;
